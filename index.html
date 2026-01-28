@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Monitoring Report</title>
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+        h2 { text-align: center; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        .header-section { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .section-title { background-color: #f0f0f0; padding: 8px; font-weight: bold; border-left: 5px solid #000; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        td { padding: 8px; border-bottom: 1px solid #ddd; }
+        .label { font-weight: bold; width: 40%; color: #555; }
+        .img-container { text-align: center; margin-top: 20px; border: 1px solid #ccc; padding: 10px; }
+        img { max-width: 100%; height: auto; border-radius: 4px; }
+        
+        /* Print Button Style */
+        .print-btn { 
+            display: block; margin: 0 auto 20px auto; padding: 10px 20px; 
+            background: #007bff; color: white; border: none; font-size: 16px; cursor: pointer; border-radius: 5px;
+        }
+        @media print { .print-btn { display: none; } }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">Download / Print as PDF</button>
+
+    <h2>VEHICLE MONITORING REPORT</h2>
+
+    <div class="header-section">
+        <div><strong>Reference No:</strong> <span id="ref"></span></div>
+        <div><strong>Date:</strong> <span id="date"></span></div>
+    </div>
+
+    <div class="section-title">VEHICLE DETAILS</div>
+    <table>
+        <tr><td class="label">Brand:</td><td id="brand"></td></tr>
+        <tr><td class="label">Model:</td><td id="model"></td></tr>
+        <tr><td class="label">Type:</td><td id="type"></td></tr>
+        <tr><td class="label">Plate No:</td><td id="plate"></td></tr>
+        <tr><td class="label">Chassis No:</td><td id="chassis"></td></tr>
+        <tr><td class="label">Engine No:</td><td id="engine"></td></tr>
+    </table>
+
+    <div class="section-title">DELIVERY TRUCK STATUS</div>
+    <table>
+        <tr><td class="label">Report:</td><td id="report"></td></tr>
+        <tr><td class="label">Truck Condition:</td><td id="condition"></td></tr>
+        <tr><td class="label">Details:</td><td id="details"></td></tr>
+        <tr><td class="label">Status:</td><td id="status"></td></tr>
+    </table>
+
+    <div class="section-title">IMAGE</div>
+    <div class="img-container">
+        <img id="image_url" src="" alt="Vehicle Image" onerror="this.style.display='none'">
+    </div>
+
+    <script>
+        // This script grabs the parameters from the URL
+        const params = new URLSearchParams(window.location.search);
+
+        // Function to safely set text
+        function set(id) {
+            const val = params.get(id);
+            if(val) document.getElementById(id).innerText = val;
+        }
+
+        // Fill the report
+        set('ref');
+        set('date');
+        set('brand');
+        set('model');
+        set('type');
+        set('plate');
+        set('chassis');
+        set('engine');
+        set('report');
+        set('condition');
+        set('details');
+        set('status');
+
+        // Handle Image Separately
+        const imgVal = params.get('image');
+        if(imgVal) {
+            document.getElementById('image_url').src = imgVal;
+        }
+    </script>
+
+</body>
+</html>
